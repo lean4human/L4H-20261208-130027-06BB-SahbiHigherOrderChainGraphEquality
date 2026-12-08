@@ -24,6 +24,30 @@
           "value": "该猜想检验嵌套邻域是否使两种极值基数在每个 k ≥ 3 时相等。"
         }
       },
+      "review": {
+        "boundary_cases": "The nesting uses non-strict inclusion. It permits equal or empty neighborhoods, isolated vertices and edgeless graphs. The empty graph gives two maxima of zero. At k=3 the center and leaf thresholds are respectively three and two selected neighbors.",
+        "correspondence": {
+          "conclusion": "The maximum k-independent cardinality equals the maximum cardinality among inclusion-minimal k-star-forming sets.",
+          "correspondence": "The decoded English and Chinese publication prose and the frozen manuscript express the same claim. The frozen Lean proposition preserves the graph class, the full range of k and both extremal quantities. The leaf clause uses d_S(u)+1≥k because the tested outside vertex adds one leaf.",
+          "definitions": "Use the k-independence condition of §1, Definition 2.1 and Lemma 2.2 for star formation and its upper number, and the nested-neighborhood bipartition in §6.",
+          "hypotheses": "Finite simple graphs with a bipartition whose neighborhoods on one part are comparable by inclusion, and integers k≥3.",
+          "reviewer": "site-review-L0a1vJREgPlhE1kBYSVpLeVz6S9KBM428r_U7V_dyY0",
+          "scope": "The two source locations identify one higher-order chain-graph claim. The original k=2 theorem, unrestricted bipartite conjectures, triangle-free questions and rectangular-grid questions have distinct scopes.",
+          "source_statement": "Rafik Sahbi’s arXiv:2610.03785v2 Conjecture 6.4 (p. 7) asserts βₖ(G)=SFₖ(G) for every chain graph and every integer k≥3. Problem 9.1 (p. 11) expressly asks to prove or disprove that conjecture."
+        },
+        "dependencies": "The frozen target uses Mathlib SimpleGraph.Basic and Finset.Powerset. The complete solution imports Target and Mathlib.Data.Finset.Max. The proof and the separate positive-k equivalence with TrureTuring Foundations/Invariants at 6a8f937d37846efcc7c664305f7b5038f5239c57 compiled with the pinned Lean and Mathlib environment.",
+        "domains": "Each finite graph can be relabeled on some Fin n. Such relabeling preserves all defining predicates and sizes. The natural-number quantifier at k≥3 covers exactly the source's integer range.",
+        "evidence": {
+          "audit_sha256": "b2656a9adb43823af653cbbc3a75efd656f39d4ca5e21eed1b951f10307b8e6d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "6bb68dbe30a20922b97f62283fa688ff2640c80832398092493c22fd3ce9d3ec"
+        },
+        "nonvacuity": "For any admitted graph the empty set witnesses a k-independent candidate and the full vertex set yields a star-forming set. Finite descent yields an inclusion-minimal star-forming set. K_{3,3} with k=3 has nonempty bipartition sides and the common maximum is 4.",
+        "preparer": "site-publication-5c122fc2d873497fca8dda5268456b65801dab7b",
+        "reviewer": "site-review-L0a1vJREgPlhE1kBYSVpLeVz6S9KBM428r_U7V_dyY0",
+        "source_sha256": "9d20bd0e638ed0624d45bd3d3a3a9266d8770e0418dba20076eca6939194c039",
+        "target_digest": "3ae309d0300d598b8fb7b07ebbdbe65089046ac1acb518e9961d1331eea1d1a5"
+      },
       "source": {
         "authors": [
           "Rafik Sahbi"
@@ -34,7 +58,7 @@
         "revision": "5c122fc2d873497fca8dda5268456b65801dab7b",
         "sha256": "9d20bd0e638ed0624d45bd3d3a3a9266d8770e0418dba20076eca6939194c039"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "3ae309d0300d598b8fb7b07ebbdbe65089046ac1acb518e9961d1331eea1d1a5"
     }
   }

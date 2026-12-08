@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Equal and empty neighborhoods are permitted. Edgeless and disconnected chain graphs are included.",
+      "clause": "chain-graph",
+      "conclusion": "The witness is precisely the chain-order hypothesis of §6.",
+      "definitions": "The Boolean side labels encode a bipartition, and the neighborhood sets on the false side are comparable by inclusion.",
+      "dependencies": "Mathlib SimpleGraph.Adj and SimpleGraph.neighborSet.",
+      "hypotheses": "The graph is finite and simple. The bipartition may be swapped to put the nested side at false.",
+      "nonvacuity": "Complete bipartite graphs satisfy the predicate since vertices on each side have equal neighborhoods.",
+      "quantifiers": "All edges and all pairs of vertices on the chosen side are tested.",
+      "scope_and_credit": "Sahbi, arXiv:2610.03785v2, start of §6, p. 5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty set is admitted, and degree exactly k is excluded.",
+      "clause": "independence-number",
+      "conclusion": "The supremum of the finite cardinalities is the maximum k-independent cardinality.",
+      "definitions": "selectedDegree counts the neighbors selected in I. The filter keeps exactly the sets with induced degree strictly below k.",
+      "dependencies": "Mathlib Finset filtering, powerset and supremum. The fixed TrureTuring definitions IsKIndependent and beta were checked by compilation.",
+      "hypotheses": "All naturals k admitted by the conjecture are positive.",
+      "nonvacuity": "If the maximum degree is below k, the whole vertex set attains beta.",
+      "quantifiers": "The powerset runs over all vertex sets, and IsKIndependent tests every selected vertex.",
+      "scope_and_credit": "Sahbi, §1 p. 1. The source credits Fink and Jacobson for the notion of k-independence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Degrees at the two weak thresholds are sufficient. A vertex with no selected neighbor has no certificate for positive k.",
+      "clause": "star-formation",
+      "conclusion": "The alternatives construct exactly the required k-leaf star in G[S∪{v}].",
+      "definitions": "A center v needs k selected neighbors. A leaf v needs a selected adjacent center u with k−1 other selected neighbors.",
+      "dependencies": "Mathlib SimpleGraph and Finset. For every positive k, the equivalence to the fixed literal-star predicate compiled independently.",
+      "hypotheses": "The leaf alternative counts v separately from the selected neighbors of u. In the target k≥3, so d_S(u)+1≥k is equivalent to d_S(u)≥k−1.",
+      "nonvacuity": "The full vertex set satisfies the outside-vertex condition. For example, a singleton center in K_{1,k} lacks enough selected vertices to cover its leaves for k≥3.",
+      "quantifiers": "Every vertex outside S must satisfy the center or leaf alternative.",
+      "scope_and_credit": "Sahbi, Definition 2.1 and Lemma 2.2, p. 2. Sahbi credits Chellali and Favaron with introducing star-forming sets.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The full vertex set is star-forming and the finite family therefore has at least one inclusion-minimal member. For the empty graph it is the empty set.",
+      "clause": "upper-star-number",
+      "conclusion": "SF is the upper k-star-forming number of Definition 2.1.",
+      "definitions": "IsMinimalStarForming combines star formation with failure on each proper subset. SF takes the maximum cardinality via Finset.sup.",
+      "dependencies": "Mathlib Finset. The checked bridge identifies SF with the fixed TrureTuring invariant.",
+      "hypotheses": "The finite vertex set makes the family of eligible minimal selections finite and guarantees attainment.",
+      "nonvacuity": "On an edgeless graph and positive k, the full vertex set is the unique star-forming set and so attains SF.",
+      "quantifiers": "Minimality tests every proper subset of a star-forming S. The maximum ranges over all such minimal sets.",
+      "scope_and_credit": "Sahbi defines the upper star-forming number in Definition 2.1 on p. 2, following Chellali and Favaron.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The lower endpoint k=3, ties in the neighborhood order and the edgeless cases are all included.",
+      "clause": "higher-order-equality",
+      "conclusion": "The frozen proposition asserts equality of the two maxima across the entire conjecture domain.",
+      "definitions": "Fin n represents each n-element vertex set by relabeling, which preserves adjacency, cardinalities and subset relations.",
+      "dependencies": "The complete local wishpool_solution was independently compiled against this frozen Target.lean in Lean 4.35.0 using the repository’s fixed Mathlib environment.",
+      "hypotheses": "3 ≤ k and IsChain G are precisely the mathematical restrictions. Finite adjacency is classically decidable.",
+      "nonvacuity": "K_{3,3} at k=3 is an admissible example and gives the common value 4 by Theorem 3.2.",
+      "quantifiers": "All finite orders n, all simple graphs on Fin n with decidable adjacency, and all k≥3.",
+      "scope_and_credit": "Rafik Sahbi, Conjecture 6.4, p. 7, and the equivalent Problem 9.1, p. 11. Theorem 6.2 establishes the earlier k=2 case.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "6bb68dbe30a20922b97f62283fa688ff2640c80832398092493c22fd3ce9d3ec",
+  "repository": "lean4human/L4H-20261208-130027-06BB-SahbiHigherOrderChainGraphEquality",
+  "reviewer_operation": "site-review-L0a1vJREgPlhE1kBYSVpLeVz6S9KBM428r_U7V_dyY0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed v2 PDF and HTML agree at Conjecture 6.4 and Problem 9.1. The source graph domain and all constituent definitions are located in §§1, 2 and 6. The production publication, frozen manuscript and Target.lean agree on all clauses. Sahbi’s v1 concerns sub-quorum colorings of grids, and the arXiv listing marks v3 through v5 withdrawn. The withdrawal comment does not give a chain-graph counterexample. The author and conjecture status refer to the dated v2 record. The complete submission was independently compiled as wishpool_solution of the frozen proposition. Fixed TrureTuring declarations supply a compiled match for the invariants and a separate bipartite counterexample at k=2 with an induced 2K₂.",
+  "source_digest": "9d20bd0e638ed0624d45bd3d3a3a9266d8770e0418dba20076eca6939194c039",
+  "target_id": "proposition"
+}
