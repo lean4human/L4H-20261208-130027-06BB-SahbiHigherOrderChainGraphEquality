@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-130027-06BB-SahbiHigherOrderChainGraphEquality",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Prove or disprove that $\\beta_k(G)=\\mathrm{SF}_k(G)$ for every finite chain graph $G$ and every integer $k\\ge 3$.",
+          "title": "Sahbi’s higher-order chain graph conjecture",
+          "value": "The conjecture asks whether nested neighborhoods force the two extremal cardinalities to agree at every order k ≥ 3."
+        },
+        "zh": {
+          "statement": "证明或否证以下命题。对每个有限链图 $G$ 和每个整数 $k\\ge 3$，都有 $\\beta_k(G)=\\mathrm{SF}_k(G)$。",
+          "title": "Sahbi 的链图高阶星形成猜想",
+          "value": "该猜想检验嵌套邻域是否使两种极值基数在每个 k ≥ 3 时相等。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Rafik Sahbi"
+        ],
+        "locator": "arXiv:2610.03785v2, §6, p. 7, Conjecture 6.4, restated as §9, p. 11, Problem 9.1. Definition 2.1 and Lemma 2.2, p. 2. The chain graph definition is at the start of §6, p. 5.",
+        "path": "README.md",
+        "prior_credit": "Chellali and Favaron proved the general lower bound βₖ(G) ≤ SFₖ(G), cited as Theorem 2.3. Sahbi proved chain graph equality at k = 2 in Theorem 6.2, the low-degree case in Proposition 3.1, and an exact complete bipartite formula for k ≥ 2 and both parts of size at least k in Theorem 3.2. Conjecture 6.4 and Problem 9.1 ask for the higher-order chain graph case. The TrureTuring bipartite counterexample concerns k = 2 and contains an induced 2K₂.",
+        "revision": "5c122fc2d873497fca8dda5268456b65801dab7b",
+        "sha256": "9d20bd0e638ed0624d45bd3d3a3a9266d8770e0418dba20076eca6939194c039"
+      },
+      "state": "preparing",
+      "target_digest": "3ae309d0300d598b8fb7b07ebbdbe65089046ac1acb518e9961d1331eea1d1a5"
+    }
+  }
 }
