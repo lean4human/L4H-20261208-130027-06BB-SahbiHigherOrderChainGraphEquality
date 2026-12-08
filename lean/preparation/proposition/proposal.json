@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "A chain graph is a finite simple bipartite graph $G=(A,B;E)$ with the neighborhoods of the vertices in one part linearly ordered by inclusion.",
+      "id": "chain-graph",
+      "lean_fragment": "def SahbiChainStars.IsChain {V : Type*} (G : SimpleGraph V) : Prop :=\n  ∃ side : V → Bool,\n    (∀ ⦃a b⦄, G.Adj a b → side a ≠ side b) ∧\n    (∀ a b, side a = false → side b = false →\n      G.neighborSet a ⊆ G.neighborSet b ∨ G.neighborSet b ⊆ G.neighborSet a)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The number $\\beta_k(G)$ is the maximum cardinality of a vertex set $I$ such that every vertex of $G[I]$ has degree less than $k$.",
+      "id": "independence-number",
+      "lean_fragment": "noncomputable def SahbiChainStars.beta {V : Type*} [Fintype V] (G : SimpleGraph V)\n    [DecidableRel G.Adj] (k : ℕ) : ℕ := by\n  classical\n  exact (Finset.univ.powerset.filter (SahbiChainStars.IsKIndependent G k)).sup Finset.card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A set $S$ is $k$-star-forming when for every $v\\notin S$, the graph $G[S\\cup\\{v\\}]$ contains a subgraph isomorphic to $K_{1,k}$ that contains $v$.",
+      "id": "star-formation",
+      "lean_fragment": "def SahbiChainStars.Covered {V : Type*} (G : SimpleGraph V)\n    [DecidableRel G.Adj] (k : ℕ) (S : Finset V) (v : V) : Prop :=\n  k ≤ SahbiChainStars.selectedDegree G S v ∨\n    ∃ u ∈ S, G.Adj v u ∧ k ≤ SahbiChainStars.selectedDegree G S u + 1\n\ndef SahbiChainStars.IsStarForming {V : Type*} (G : SimpleGraph V)\n    [DecidableRel G.Adj] (k : ℕ) (S : Finset V) : Prop :=\n  ∀ v, v ∉ S → SahbiChainStars.Covered G k S v",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The number $\\mathrm{SF}_k(G)$ is the maximum cardinality of an inclusion-minimal $k$-star-forming set.",
+      "id": "upper-star-number",
+      "lean_fragment": "def SahbiChainStars.IsMinimalStarForming {V : Type*} [DecidableEq V]\n    (G : SimpleGraph V) [DecidableRel G.Adj] (k : ℕ) (S : Finset V) : Prop :=\n  SahbiChainStars.IsStarForming G k S ∧\n    ∀ T : Finset V, T ⊂ S → ¬ SahbiChainStars.IsStarForming G k T\n\nnoncomputable def SahbiChainStars.beta {V : Type*} [Fintype V] (G : SimpleGraph V)\n    [DecidableRel G.Adj] (k : ℕ) : ℕ := by\n  classical\n  exact (Finset.univ.powerset.filter (SahbiChainStars.IsKIndependent G k)).sup Finset.card\n\nnoncomputable def SahbiChainStars.SF {V : Type*} [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) [DecidableRel G.Adj] (k : ℕ) : ℕ := by\n  classical\n  exact\n    (Finset.univ.powerset.filter (SahbiChainStars.IsMinimalStarForming G k)).sup Finset.card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove or disprove that $\\beta_k(G)=\\mathrm{SF}_k(G)$ for every finite chain graph $G$ and every integer $k\\ge 3$.",
+      "id": "higher-order-equality",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (G : SimpleGraph (Fin n)) [DecidableRel G.Adj] (k : ℕ),\n    3 ≤ k → SahbiChainStars.IsChain G → SahbiChainStars.beta G k = SahbiChainStars.SF G k",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5c122fc2d873497fca8dda5268456b65801dab7b",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition expresses equality of the two extremal cardinalities on all finite chain graphs for k≥3. A separate complete Lean proof uses nesting to exchange a selected vertex when a minimal star-forming set has an internal degree at least k.",
+      "credit": "Rafik Sahbi posed Conjecture 6.4 and restated it as Problem 9.1 in arXiv:2610.03785v2 on 6 October 2026. Chellali and Favaron proved the general inequality. Sahbi proved the k=2 chain case and the low-degree and complete bipartite cases cited in the manuscript. The latest arXiv record is withdrawn, and this attribution refers to the readable v2 text.",
+      "motivation": "Sahbi’s chain-graph theorem at k=2 and the general inequality βₖ≤SFₖ lead to the question of equality at every higher order.",
+      "statement": "Prove or disprove that $\\beta_k(G)=\\mathrm{SF}_k(G)$ for every finite chain graph $G$ and every integer $k\\ge 3$.",
+      "title": "Sahbi’s higher-order chain graph conjecture"
+    },
+    "zh": {
+      "contribution": "冻结命题保留所有有限链图和每个 k≥3，比较两种集合的最大基数。完整 Lean 证明用邻域嵌套性对含有高内部度顶点的极小星形成集做等基数交换。",
+      "credit": "Rafik Sahbi 于 2026 年 10 月 6 日在 arXiv:2610.03785v2 提出猜想 6.4，并在问题 9.1 重述。一般下界由 Chellali 和 Favaron 证明。Sahbi 给出了链图 k=2 的等式及引文所述的低度和完全二部图情形。arXiv 最新版本标为撤回，题源归属依据仍可查阅的 v2。",
+      "motivation": "Sahbi 已证明链图在 k=2 时的等式。结合对任意图成立的 βₖ≤SFₖ，原文进一步询问所有更高阶是否也有等式。",
+      "statement": "证明或否证以下命题。对每个有限链图 $G$ 和每个整数 $k\\ge 3$，都有 $\\beta_k(G)=\\mathrm{SF}_k(G)$。",
+      "title": "Sahbi 的链图高阶星形成猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-130027-06BB-SahbiHigherOrderChainGraphEquality",
+  "review_scope": {
+    "boundary_cases": "The nesting uses non-strict inclusion. It permits equal or empty neighborhoods, isolated vertices and edgeless graphs. The empty graph gives two maxima of zero. At k=3 the center and leaf thresholds are respectively three and two selected neighbors.",
+    "correspondence": {
+      "conclusion": "The maximum k-independent cardinality equals the maximum cardinality among inclusion-minimal k-star-forming sets.",
+      "correspondence": "The decoded English and Chinese publication prose and the frozen manuscript express the same claim. The frozen Lean proposition preserves the graph class, the full range of k and both extremal quantities. The leaf clause uses d_S(u)+1≥k because the tested outside vertex adds one leaf.",
+      "definitions": "Use the k-independence condition of §1, Definition 2.1 and Lemma 2.2 for star formation and its upper number, and the nested-neighborhood bipartition in §6.",
+      "hypotheses": "Finite simple graphs with a bipartition whose neighborhoods on one part are comparable by inclusion, and integers k≥3.",
+      "reviewer": "site-review-L0a1vJREgPlhE1kBYSVpLeVz6S9KBM428r_U7V_dyY0",
+      "scope": "The two source locations identify one higher-order chain-graph claim. The original k=2 theorem, unrestricted bipartite conjectures, triangle-free questions and rectangular-grid questions have distinct scopes.",
+      "source_statement": "Rafik Sahbi’s arXiv:2610.03785v2 Conjecture 6.4 (p. 7) asserts βₖ(G)=SFₖ(G) for every chain graph and every integer k≥3. Problem 9.1 (p. 11) expressly asks to prove or disprove that conjecture."
+    },
+    "dependencies": "The frozen target uses Mathlib SimpleGraph.Basic and Finset.Powerset. The complete solution imports Target and Mathlib.Data.Finset.Max. The proof and the separate positive-k equivalence with TrureTuring Foundations/Invariants at 6a8f937d37846efcc7c664305f7b5038f5239c57 compiled with the pinned Lean and Mathlib environment.",
+    "domains": "Each finite graph can be relabeled on some Fin n. Such relabeling preserves all defining predicates and sizes. The natural-number quantifier at k≥3 covers exactly the source's integer range.",
+    "nonvacuity": "For any admitted graph the empty set witnesses a k-independent candidate and the full vertex set yields a star-forming set. Finite descent yields an inclusion-minimal star-forming set. K_{3,3} with k=3 has nonempty bipartition sides and the common maximum is 4.",
+    "preparer": "site-publication-5c122fc2d873497fca8dda5268456b65801dab7b",
+    "reviewer": "site-review-L0a1vJREgPlhE1kBYSVpLeVz6S9KBM428r_U7V_dyY0",
+    "source_sha256": "9d20bd0e638ed0624d45bd3d3a3a9266d8770e0418dba20076eca6939194c039",
+    "target_digest": "3ae309d0300d598b8fb7b07ebbdbe65089046ac1acb518e9961d1331eea1d1a5"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Rafik Sahbi"
+    ],
+    "locator": "arXiv:2610.03785v2, §6, p. 7, Conjecture 6.4, restated as §9, p. 11, Problem 9.1. Definition 2.1 and Lemma 2.2, p. 2. The chain graph definition is at the start of §6, p. 5.",
+    "path": "README.md",
+    "prior_credit": "Chellali and Favaron proved the general lower bound βₖ(G) ≤ SFₖ(G), cited as Theorem 2.3. Sahbi proved chain graph equality at k = 2 in Theorem 6.2, the low-degree case in Proposition 3.1, and an exact complete bipartite formula for k ≥ 2 and both parts of size at least k in Theorem 3.2. Conjecture 6.4 and Problem 9.1 ask for the higher-order chain graph case. The TrureTuring bipartite counterexample concerns k = 2 and contains an induced 2K₂.",
+    "revision": "5c122fc2d873497fca8dda5268456b65801dab7b",
+    "sha256": "9d20bd0e638ed0624d45bd3d3a3a9266d8770e0418dba20076eca6939194c039"
+  },
+  "source_digest": "9d20bd0e638ed0624d45bd3d3a3a9266d8770e0418dba20076eca6939194c039",
+  "sources": {
+    "README.md": {
+      "sha256": "9d20bd0e638ed0624d45bd3d3a3a9266d8770e0418dba20076eca6939194c039"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.SimpleGraph.Basic\nimport Mathlib.Data.Finset.Powerset\n\n/-- The degree of v into the selected vertex set S. -/\ndef SahbiChainStars.selectedDegree {V : Type*} (G : SimpleGraph V)\n    [DecidableRel G.Adj] (S : Finset V) (v : V) : ℕ :=\n  (S.filter (G.Adj v)).card\n\ndef SahbiChainStars.IsKIndependent {V : Type*} (G : SimpleGraph V)\n    [DecidableRel G.Adj] (k : ℕ) (S : Finset V) : Prop :=\n  ∀ v ∈ S, SahbiChainStars.selectedDegree G S v < k\n\n/-- For v outside S, the two alternatives in Lemma 2.2 put v at the\ncenter or at a leaf of a star with k leaves in the graph on S ∪ {v}. -/\ndef SahbiChainStars.Covered {V : Type*} (G : SimpleGraph V)\n    [DecidableRel G.Adj] (k : ℕ) (S : Finset V) (v : V) : Prop :=\n  k ≤ SahbiChainStars.selectedDegree G S v ∨\n    ∃ u ∈ S, G.Adj v u ∧ k ≤ SahbiChainStars.selectedDegree G S u + 1\n\ndef SahbiChainStars.IsStarForming {V : Type*} (G : SimpleGraph V)\n    [DecidableRel G.Adj] (k : ℕ) (S : Finset V) : Prop :=\n  ∀ v, v ∉ S → SahbiChainStars.Covered G k S v\n\ndef SahbiChainStars.IsMinimalStarForming {V : Type*} [DecidableEq V]\n    (G : SimpleGraph V) [DecidableRel G.Adj] (k : ℕ) (S : Finset V) : Prop :=\n  SahbiChainStars.IsStarForming G k S ∧\n    ∀ T : Finset V, T ⊂ S → ¬ SahbiChainStars.IsStarForming G k T\n\nnoncomputable def SahbiChainStars.beta {V : Type*} [Fintype V] (G : SimpleGraph V)\n    [DecidableRel G.Adj] (k : ℕ) : ℕ := by\n  classical\n  exact (Finset.univ.powerset.filter (SahbiChainStars.IsKIndependent G k)).sup Finset.card\n\nnoncomputable def SahbiChainStars.SF {V : Type*} [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) [DecidableRel G.Adj] (k : ℕ) : ℕ := by\n  classical\n  exact\n    (Finset.univ.powerset.filter (SahbiChainStars.IsMinimalStarForming G k)).sup Finset.card\n\n/-- A bipartition with neighborhoods linearly ordered by inclusion on one side. -/\ndef SahbiChainStars.IsChain {V : Type*} (G : SimpleGraph V) : Prop :=\n  ∃ side : V → Bool,\n    (∀ ⦃a b⦄, G.Adj a b → side a ≠ side b) ∧\n    (∀ a b, side a = false → side b = false →\n      G.neighborSet a ⊆ G.neighborSet b ∨ G.neighborSet b ⊆ G.neighborSet a)\n\n/-- Every finite chain graph, represented on Fin n, and every k ≥ 3. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (G : SimpleGraph (Fin n)) [DecidableRel G.Adj] (k : ℕ),\n    3 ≤ k → SahbiChainStars.IsChain G → SahbiChainStars.beta G k = SahbiChainStars.SF G k\n",
+    "state": "preparing",
+    "target_digest": "3ae309d0300d598b8fb7b07ebbdbe65089046ac1acb518e9961d1331eea1d1a5"
+  },
+  "target_id": "proposition"
+}
